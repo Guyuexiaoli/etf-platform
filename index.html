@@ -8,81 +8,442 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: #060C1A; font-family: 'Inter', sans-serif; color: #EFF3FC; overflow-x: hidden; }
-        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
-        #particleCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.6; }
-        .container { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 0 24px 60px; }
-        .navbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; background: rgba(6,12,26,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,255,255,0.3); flex-wrap: wrap; gap: 16px; }
-        .logo { font-size: 1.7rem; font-weight: 700; background: linear-gradient(135deg, #A5F0FF, #2A9DF5); -webkit-background-clip: text; background-clip: text; color: transparent; cursor: pointer; }
-        .logo i { color: #2A9DF5; margin-right: 8px; }
-        .nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
-        .nav-links span { cursor: pointer; color: #B0E0FF; font-size: 0.9rem; transition: 0.2s; }
-        .nav-links span:hover { color: #0ff; text-shadow: 0 0 3px #0ff; }
-        .nav-links span i { margin-right: 6px; }
-        .banner { margin: 24px 0 40px; padding: 32px; background: rgba(6,18,30,0.6); backdrop-filter: blur(8px); border-radius: 48px; border: 1px solid rgba(0,255,255,0.3); }
-        .banner h1 { font-size: 2.8rem; background: linear-gradient(130deg, #FFFFFF, #6AD4FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .banner p { font-size: 1.1rem; color: #B8D0E9; margin: 12px 0 28px; }
-        .stats-row { display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 28px; }
-        .stat-item { background: rgba(0,30,50,0.65); border-radius: 28px; padding: 12px 28px; border-left: 3px solid #0ff; }
-        .stat-number { font-size: 2.4rem; font-weight: 800; font-family: monospace; color: #0ff; text-shadow: 0 0 5px #0ff6; }
-        .stat-label { font-size: 0.75rem; color: #89B9E2; }
-        .ticker-tape { background: #071222; border-radius: 60px; padding: 10px 20px; border: 1px solid #1E3A5F; overflow: hidden; white-space: nowrap; }
-        .ticker-content { display: inline-block; animation: tickerScroll 30s linear infinite; }
-        .ticker-content span { margin-right: 40px; }
-        @keyframes tickerScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-48%); } }
-        .cards-row { display: flex; gap: 24px; margin: 48px 0 32px; flex-wrap: wrap; }
-        .card { flex: 1; background: rgba(12,25,45,0.8); backdrop-filter: blur(8px); border-radius: 32px; padding: 22px 20px; border: 1px solid rgba(0,255,255,0.3); transition: 0.2s; cursor: pointer; }
-        .card:hover { transform: translateY(-4px); border-color: #0ff; background: rgba(15,35,55,0.9); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #060C1A;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #EFF3FC;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            background: rgba(6, 12, 26, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #A5F0FF, #2A9DF5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+        .logo i {
+            color: #2A9DF5;
+            margin-right: 8px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links span {
+            cursor: pointer;
+            color: #B0E0FF;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .nav-links span:hover {
+            color: #0ff;
+            text-shadow: 0 0 3px #0ff;
+        }
+        .nav-links span i {
+            margin-right: 6px;
+        }
+
+        .banner {
+            margin: 24px 0 40px;
+            padding: 32px;
+            background: rgba(6, 18, 30, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        .banner h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(130deg, #FFFFFF, #6AD4FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .banner p {
+            font-size: 1.1rem;
+            color: #B8D0E9;
+            margin: 12px 0 28px;
+        }
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+        .stat-item {
+            background: rgba(0, 30, 50, 0.65);
+            border-radius: 28px;
+            padding: 12px 28px;
+            border-left: 3px solid #0ff;
+        }
+        .stat-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            font-family: monospace;
+            color: #0ff;
+            text-shadow: 0 0 5px #0ff6;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: #89B9E2;
+        }
+        .ticker-tape {
+            background: #071222;
+            border-radius: 60px;
+            padding: 10px 20px;
+            border: 1px solid #1E3A5F;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-content {
+            display: inline-block;
+            animation: tickerScroll 30s linear infinite;
+        }
+        .ticker-content span {
+            margin-right: 40px;
+        }
+        @keyframes tickerScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-48%); }
+        }
+
+        .cards-row {
+            display: flex;
+            gap: 24px;
+            margin: 48px 0 32px;
+            flex-wrap: wrap;
+        }
+        .card {
+            flex: 1;
+            background: rgba(12, 25, 45, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 22px 20px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #0ff;
+            background: rgba(15, 35, 55, 0.9);
+        }
         .card-icon { font-size: 2rem; color: #2A9DF5; margin-bottom: 12px; }
         .card h3 { font-size: 1.4rem; margin-bottom: 10px; }
         .card p { color: #BDD9FF; font-size: 0.9rem; }
-        .card-btn { margin-top: 16px; background: #1F3A5F; border: none; padding: 6px 16px; border-radius: 60px; color: white; font-size: 0.75rem; cursor: pointer; display: inline-block; }
-        .section-card { background: rgba(2,12,24,0.7); border-radius: 42px; padding: 28px 30px; margin-bottom: 48px; border: 1px solid #1E4970; backdrop-filter: blur(5px); }
-        .section-title { font-size: 1.6rem; margin-bottom: 20px; border-left: 4px solid #0ff; padding-left: 16px; }
-        .module-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 20px; }
-        .loading-badge { font-size: 0.7rem; background: #1F3A5F; padding: 4px 12px; border-radius: 40px; color: #B0E0FF; }
-        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin-bottom: 28px; }
-        .news-card { background: #0A1428; border-radius: 24px; overflow: hidden; transition: 0.25s; border: 1px solid #1E3A5F; cursor: pointer; }
-        .news-card:hover { transform: translateY(-6px); border-color: #2A9DF5; }
-        .news-img { width: 100%; height: 180px; object-fit: cover; background: #071222; }
-        .news-content { padding: 18px 20px 20px; }
-        .news-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: #E0F0FF; }
-        .news-title a { color: inherit; text-decoration: none; }
-        .news-title a:hover { color: #2A9DF5; text-decoration: underline; }
-        .news-meta { display: flex; gap: 16px; font-size: 0.7rem; color: #6C8DB0; margin: 12px 0 8px; }
-        .news-desc { font-size: 0.85rem; color: #B0CAE6; line-height: 1.4; }
-        .btn-more { background: #1F3A5F; border: none; padding: 10px 24px; border-radius: 60px; color: white; margin-top: 12px; cursor: pointer; }
-        .etf-table { width: 100%; border-collapse: collapse; }
-        .etf-table th, .etf-table td { padding: 12px 8px; text-align: left; border-bottom: 1px solid #1E3A5F; }
+        .card-btn {
+            margin-top: 16px;
+            background: #1F3A5F;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 60px;
+            color: white;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .section-card {
+            background: rgba(2, 12, 24, 0.7);
+            border-radius: 42px;
+            padding: 28px 30px;
+            margin-bottom: 48px;
+            border: 1px solid #1E4970;
+            backdrop-filter: blur(5px);
+        }
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            border-left: 4px solid #0ff;
+            padding-left: 16px;
+        }
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .loading-badge {
+            font-size: 0.7rem;
+            background: #1F3A5F;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #B0E0FF;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+        .news-card {
+            background: #0A1428;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.25s;
+            border: 1px solid #1E3A5F;
+            cursor: pointer;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: #2A9DF5;
+        }
+        .news-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #071222;
+        }
+        .news-content {
+            padding: 18px 20px 20px;
+        }
+        .news-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #E0F0FF;
+        }
+        .news-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .news-title a:hover {
+            color: #2A9DF5;
+            text-decoration: underline;
+        }
+        .news-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.7rem;
+            color: #6C8DB0;
+            margin: 12px 0 8px;
+        }
+        .news-desc {
+            font-size: 0.85rem;
+            color: #B0CAE6;
+            line-height: 1.4;
+        }
+        .btn-more {
+            background: #1F3A5F;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            color: white;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .etf-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .etf-table th, .etf-table td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #1E3A5F;
+        }
         .up { color: #00D26A; }
         .down { color: #FF6B6B; }
-        .etf-select { background: #0A1428; border: 1px solid #2A9DF5; color: white; padding: 8px 16px; border-radius: 40px; }
-        .signal-grid { display: flex; gap: 28px; flex-wrap: wrap; margin: 28px 0 32px; }
-        .strategy-card { flex: 1; background: #07111F; border-radius: 28px; padding: 22px; text-align: center; }
-        .signal-light { width: 70px; height: 70px; margin: 12px auto; border-radius: 50%; }
+        .etf-select {
+            background: #0A1428;
+            border: 1px solid #2A9DF5;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+        .signal-grid {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin: 28px 0 32px;
+        }
+        .strategy-card {
+            flex: 1;
+            background: #07111F;
+            border-radius: 28px;
+            padding: 22px;
+            text-align: center;
+        }
+        .signal-light {
+            width: 70px;
+            height: 70px;
+            margin: 12px auto;
+            border-radius: 50%;
+        }
         .green-bg { background: #00D26A; box-shadow: 0 0 16px #00d26aaa; }
         .yellow-bg { background: #FFC107; box-shadow: 0 0 16px #ffc107aa; }
         .red-bg { background: #FF4D4D; box-shadow: 0 0 16px #ff4d4daa; }
-        .btn-strategy { background: #1F3A5F; border: none; padding: 6px 14px; border-radius: 40px; color: white; margin-top: 12px; cursor: pointer; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; }
-        .modal-card { background: #0A1428; max-width: 420px; width: 90%; border-radius: 36px; padding: 28px; border: 1px solid #0ff; }
-        .close-modal { background: #1F3A5F; padding: 8px 24px; border-radius: 40px; margin-top: 24px; cursor: pointer; display: inline-block; }
-        .chart-note { font-size: 0.7rem; color: #7EA3C2; text-align: center; margin-top: 8px; }
-        .signal-table-wrapper { overflow-x: auto; margin-top: 20px; }
-        .mini-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-        .mini-table th, .mini-table td { padding: 10px 6px; border-bottom: 1px solid #1A344C; text-align: left; }
+        .btn-strategy {
+            background: #1F3A5F;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: white;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-card {
+            background: #0A1428;
+            max-width: 420px;
+            width: 90%;
+            border-radius: 36px;
+            padding: 28px;
+            border: 1px solid #0ff;
+        }
+        .close-modal {
+            background: #1F3A5F;
+            padding: 8px 24px;
+            border-radius: 40px;
+            margin-top: 24px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .chart-note {
+            font-size: 0.7rem;
+            color: #7EA3C2;
+            text-align: center;
+            margin-top: 8px;
+        }
+        .signal-table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        .mini-table th, .mini-table td {
+            padding: 10px 6px;
+            border-bottom: 1px solid #1A344C;
+            text-align: left;
+        }
         .buy-badge { background: #00D26A; color: #031A0A; padding: 2px 12px; border-radius: 40px; display: inline-block; }
         .sell-badge { background: #FF4D4D; padding: 2px 12px; border-radius: 40px; }
-        .contact-section { background: rgba(2,12,24,0.7); border-radius: 42px; padding: 28px 30px; margin-bottom: 30px; border: 1px solid #1E4970; }
-        .qr-container { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-top: 24px; }
-        .qr-item { text-align: center; background: #07111F; padding: 16px 20px; border-radius: 28px; width: 160px; }
-        .qr-img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; background: #0A1428; border: 1px solid #2A9DF5; }
-        .qr-label { margin-top: 12px; font-size: 0.85rem; font-weight: 500; color: #9bb9e0; }
-        footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 30px 0 20px; border-top: 1px solid rgba(0,255,255,0.15); font-size: 0.8rem; }
+
+        .contact-section {
+            background: rgba(2, 12, 24, 0.7);
+            border-radius: 42px;
+            padding: 28px 30px;
+            margin-bottom: 30px;
+            border: 1px solid #1E4970;
+        }
+        .qr-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+        .qr-item {
+            text-align: center;
+            background: #07111F;
+            padding: 16px 20px;
+            border-radius: 28px;
+            width: 160px;
+        }
+        .qr-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 16px;
+            background: #0A1428;
+            border: 1px solid #2A9DF5;
+        }
+        .qr-label {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #9bb9e0;
+        }
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 30px 0 20px;
+            border-top: 1px solid rgba(0,255,255,0.15);
+            font-size: 0.8rem;
+        }
         .footer-left { color: #5f86aa; }
         .footer-right { color: #8da6c2; font-size: 0.75rem; }
-        @media (max-width: 700px) { .container { padding: 0 16px 40px; } .banner h1 { font-size: 1.6rem; } footer { flex-direction: column; text-align: center; } }
+
+        @media (max-width: 700px) {
+            .container { padding: 0 16px 40px; }
+            .banner h1 { font-size: 1.6rem; }
+            footer { flex-direction: column; text-align: center; }
+        }
         html { scroll-behavior: smooth; }
     </style>
 </head>
@@ -98,6 +459,7 @@
             <span id="navContact"><i class="fas fa-envelope"></i> 联系我们</span>
         </div>
     </div>
+
     <div class="banner">
         <h1>ETF量化投资 · AI资讯平台</h1>
         <p>智能信号 + 实时资讯 · 适合新手小白的量化看板</p>
@@ -108,20 +470,24 @@
         </div>
         <div class="ticker-tape"><div class="ticker-content" id="tickerText">加载行情中...</div></div>
     </div>
+
     <div class="cards-row">
         <div class="card" id="newsCard"><div class="card-icon"><i class="fas fa-bolt"></i></div><h3>今日要闻</h3><p>点击查看最新ETF资讯与市场热点</p><div class="card-btn">点击查看详情</div></div>
         <div class="card" id="etfTrackCard"><div class="card-icon"><i class="fas fa-chart-pie"></i></div><h3>重点ETF跟踪</h3><p>标普500 / 创业板 / 机器人 / 通信ETF</p><div class="card-btn">点击查看详情</div></div>
         <div class="card" id="aiSignalCard"><div class="card-icon"><i class="fas fa-microchip"></i></div><h3>AI策略信号</h3><p>网格+均线+波动率三大模型实时研判</p><div class="card-btn">点击查看详情</div></div>
     </div>
+
     <div id="newsModule" class="section-card">
         <div class="section-title"><i class="fas fa-newspaper"></i> 财联社·ETF要闻</div>
         <div id="newsGridContainer" class="news-grid"></div>
         <div style="text-align:center;"><button id="loadMoreBtn" class="btn-more">📖 查看更多新闻</button></div>
     </div>
+
     <div id="etfModule" class="section-card">
         <div class="module-header"><div class="section-title" style="margin-bottom:0;">📊 重点ETF实时行情</div><div id="etfLoadingBadge" class="loading-badge">更新行情中...</div></div>
         <div style="overflow-x: auto;"><table class="etf-table" id="realEtfTable"><thead><tr><th>名称/代码</th><th>最新价</th><th>涨幅</th><th>涨跌</th><th>资金流(万元)</th><th>换手率</th><th>涨速</th></tr></thead><tbody id="etfTableBody"><tr><td colspan="7">加载数据中...</td></tr></tbody></table></div>
     </div>
+
     <div id="quantModule" class="section-card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap; margin-bottom: 20px;">
             <div class="section-title" style="margin-bottom:0;">🤖 智能量化信号 + 实时网格模型</div>
@@ -139,6 +505,7 @@
             <div class="signal-table-wrapper"><table class="mini-table"><thead><tr><th>时间步</th><th>价格(元)</th><th>信号类型</th><th>操作数量</th><th>策略建议</th></tr></thead><tbody id="gridSignalBody"><tr><td colspan="5">选择ETF后生成信号</td></tr></tbody></table></div>
         </div>
     </div>
+
     <div id="contactModule" class="contact-section">
         <div class="section-title"><i class="fas fa-address-card"></i> 联系我们</div>
         <div class="qr-container">
@@ -147,21 +514,24 @@
             <div class="qr-item"><img class="qr-img" src="images/official.jpg" alt="公众号二维码" onerror="this.src='https://via.placeholder.com/120x120?text=公众号二维码'"><div class="qr-label">公众号</div></div>
         </div>
     </div>
+
     <footer><div class="footer-left">© 大莉AI实验室 专注ETF量化与AI研究</div><div class="footer-right">⚠ 本站内容仅供参考，不构成投资建议</div></footer>
 </div>
+
 <div id="strategyModal" class="modal"><div class="modal-card"><h3 id="modalTitle"></h3><p id="modalDesc"></p><div style="text-align:center;"><span class="close-modal" id="closeModalBtn">关闭</span></div></div></div>
+
 <script>
     // 粒子动画
     const canvas = document.getElementById('particleCanvas');
-    const ctxP = canvas.getContext('2d');
-    let width, height;
-    function resizeCanvas() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    const ctx = canvas.getContext('2d');
+    let w = window.innerWidth, h = window.innerHeight;
+    function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
     let particles = [];
-    for(let i=0;i<80;i++) particles.push({ x: Math.random()*width, y: Math.random()*height, r: Math.random()*2+0.5, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.2, alpha: Math.random()*0.5+0.1 });
-    function drawParticles() { if(!ctxP) return; ctxP.clearRect(0,0,width,height); particles.forEach(p=>{ ctxP.beginPath(); ctxP.arc(p.x,p.y,p.r,0,Math.PI*2); ctxP.fillStyle = `rgba(0,200,255,${p.alpha})`; ctxP.fill(); p.x+=p.vx; p.y+=p.vy; if(p.x<0) p.x=width; if(p.x>width) p.x=0; if(p.y<0) p.y=height; if(p.y>height) p.y=0; }); requestAnimationFrame(drawParticles); }
-    drawParticles();
+    for (let i = 0; i < 80; i++) particles.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.2, alpha: Math.random() * 0.5 + 0.1 });
+    function draw() { if (!ctx) return; ctx.clearRect(0, 0, w, h); particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(0,200,255,${p.alpha})`; ctx.fill(); p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = w; if (p.x > w) p.x = 0; if (p.y < 0) p.y = h; if (p.y > h) p.y = 0; }); requestAnimationFrame(draw); }
+    draw();
 
     // 导航交互
     document.getElementById('logoHome').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -172,82 +542,177 @@
     document.getElementById('etfTrackCard').addEventListener('click', () => document.getElementById('etfModule').scrollIntoView({ behavior: 'smooth', block: 'start' }));
     document.getElementById('aiSignalCard').addEventListener('click', () => document.getElementById('quantModule').scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
-    function animateNumber(el, target) { let cur=0, step=target/40, iv=setInterval(()=>{ cur+=step; if(cur>=target){ el.innerText=Math.floor(target); clearInterval(iv); } else el.innerText=Math.floor(cur); }, 25); }
+    // 数字滚动
+    function animateNumber(el, target) { let cur = 0, step = target / 40, iv = setInterval(() => { cur += step; if (cur >= target) { el.innerText = Math.floor(target); clearInterval(iv); } else el.innerText = Math.floor(cur); }, 25); }
     animateNumber(document.getElementById('statTrading'), 18600);
     animateNumber(document.getElementById('statSignal'), 5);
     animateNumber(document.getElementById('statWin'), 73);
 
-    // 新闻数据
+    // ==================== 新闻模块 ====================
     const DEFAULT_IMG = "https://picsum.photos/id/104/400/200";
-    const newsData = [
-        { title: "【独家】ETF市场再迎增量资金，上周权益ETF净流入超180亿元", time: "2025-05-28", source: "财联社", desc: "据Wind数据显示，上周全市场股票型ETF合计净流入182.6亿元，宽基ETF成为吸金主力。", img: "https://picsum.photos/id/20/400/200", url: "https://www.cls.cn/detail/123456" },
-        { title: "美联储释放鸽派信号，标普500ETF单日成交额暴增", time: "2025-05-27", source: "新浪财经", desc: "美联储主席表态偏鸽，美股科技股反弹，标普500ETF成交额创近一个月新高。", img: "https://picsum.photos/id/26/400/200", url: "https://finance.sina.com.cn" },
-        { title: "机器人产业政策加码，机器人ETF份额连续三周增长", time: "2025-05-26", source: "证券时报", desc: "多地出台机器人产业支持政策，机器人ETF（562500）份额逆势攀升。", img: "https://picsum.photos/id/0/400/200", url: "https://www.stcn.com" },
-        { title: "通信ETF受益于AI算力需求，近一月涨幅领跑行业ETF", time: "2025-05-25", source: "21经济", desc: "AI算力基建加速，光模块、服务器需求旺盛，通信ETF阶段性涨幅居前。", img: "https://picsum.photos/id/91/400/200", url: "https://www.21jingji.com" },
-        { title: "创业板ETF易方达规模突破300亿元，资金持续抄底", time: "2025-05-24", source: "东方财富", desc: "创业板指估值处于历史低位，易方达创业板ETF规模首次突破300亿关口。", img: "https://picsum.photos/id/15/400/200", url: "https://www.eastmoney.com" },
-        { title: "红利低波ETF再成避险首选，机构看好高股息策略", time: "2025-05-23", source: "券商中国", desc: "震荡市下红利低波策略超额收益明显，相关ETF份额持续增长。", img: "https://picsum.photos/id/42/400/200", url: "https://www.stcn.com" },
-        { title: "跨境ETF溢价风险提示，标普500ETF出现高溢价", time: "2025-05-22", source: "每日经济新闻", desc: "由于QDII额度受限，部分跨境ETF溢价率超5%，需警惕溢价回落风险。", img: "https://picsum.photos/id/96/400/200", url: "https://www.nbd.com.cn" }
-    ];
-    let displayedCount = Math.max(3, Math.min(newsData.length, window.innerWidth > 1200 ? 6 : 3));
+    let newsData = [];
+    let displayedCount = 3;
+
+    const CACHE_KEY = 'dali_news_cache';
+    const CACHE_TIME_KEY = 'dali_news_cache_time';
+    const UPDATE_HOURS = [9, 12, 15];
+
+    function shouldUpdate() {
+        const lastUpdateStr = localStorage.getItem(CACHE_TIME_KEY);
+        if (!lastUpdateStr) return true;
+        const lastUpdate = new Date(lastUpdateStr);
+        const now = new Date();
+        if (lastUpdate.toDateString() !== now.toDateString()) {
+            const currentHour = now.getHours();
+            for (let hour of UPDATE_HOURS) if (currentHour >= hour) return true;
+            return false;
+        }
+        const lastHour = lastUpdate.getHours();
+        const currentHour = now.getHours();
+        for (let hour of UPDATE_HOURS) if (currentHour >= hour && lastHour < hour) return true;
+        return false;
+    }
+
+    function loadFromCache() {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+            try {
+                const data = JSON.parse(cached);
+                if (data && data.length > 0) {
+                    newsData = data;
+                    displayedCount = Math.min(3, newsData.length);
+                    renderNewsCards();
+                    return true;
+                }
+            } catch (e) { }
+        }
+        return false;
+    }
+
+    function saveToCache(articles) {
+        if (articles && articles.length > 0) {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(articles));
+            localStorage.setItem(CACHE_TIME_KEY, new Date().toISOString());
+            newsData = articles;
+            displayedCount = Math.min(3, newsData.length);
+            renderNewsCards();
+        }
+    }
+
+    async function fetchFromAPI() {
+        try {
+            const response = await fetch('/.netlify/functions/news?category=business&limit=12');
+            const result = await response.json();
+            if (result.success && result.data && result.data.length > 0) {
+                saveToCache(result.data);
+                return true;
+            }
+            return false;
+        } catch (error) {
+            console.error('API获取失败:', error);
+            return false;
+        }
+    }
+
+    function useFallbackNews() {
+        const fallback = [
+            { title: "ETF市场再迎增量资金", time: new Date().toISOString().split('T')[0], source: "财联社", desc: "上周权益ETF净流入超180亿元", img: DEFAULT_IMG, url: "#" },
+            { title: "标普500ETF成交额暴增", time: new Date().toISOString().split('T')[0], source: "新浪财经", desc: "美联储鸽派信号刺激美股反弹", img: DEFAULT_IMG, url: "#" },
+            { title: "机器人ETF份额连续增长", time: new Date().toISOString().split('T')[0], source: "证券时报", desc: "产业政策加码，资金持续流入", img: DEFAULT_IMG, url: "#" }
+        ];
+        saveToCache(fallback);
+    }
+
+    async function loadNews() {
+        const hasCache = loadFromCache();
+        if (!hasCache) {
+            const container = document.getElementById('newsGridContainer');
+            if (container) container.innerHTML = '<div style="text-align:center; padding:40px;">加载新闻中...</div>';
+        }
+        if (shouldUpdate()) {
+            console.log('需要更新新闻，正在从API获取...');
+            const success = await fetchFromAPI();
+            if (!success && !hasCache) useFallbackNews();
+        } else {
+            console.log('使用缓存新闻，无需更新');
+            if (!hasCache) {
+                const success = await fetchFromAPI();
+                if (!success) useFallbackNews();
+            }
+        }
+    }
+
     function renderNewsCards() {
         const container = document.getElementById('newsGridContainer');
+        if (!container) return;
         container.innerHTML = '';
+        if (!newsData || newsData.length === 0) {
+            container.innerHTML = '<div style="text-align:center; padding:40px;">暂无新闻</div>';
+            return;
+        }
         newsData.slice(0, displayedCount).forEach(item => {
             const card = document.createElement('div');
             card.className = 'news-card';
-            card.addEventListener('click', (e) => { if(e.target.tagName !== 'A') window.open(item.url, '_blank'); });
-            card.innerHTML = `<img class="news-img" src="${item.img || DEFAULT_IMG}" alt="thumb" onerror="this.src='${DEFAULT_IMG}'"><div class="news-content"><div class="news-title"><a href="${item.url}" target="_blank">${escapeHtml(item.title)}</a></div><div class="news-meta"><span>${item.source}</span><span>${item.time}</span></div><div class="news-desc">${escapeHtml(item.desc)}</div></div>`;
+            card.addEventListener('click', (e) => { if (e.target.tagName !== 'A') window.open(item.url, '_blank'); });
+            card.innerHTML = `<img class="news-img" src="${item.img || DEFAULT_IMG}" alt="thumb" loading="lazy" onerror="this.src='${DEFAULT_IMG}'"><div class="news-content"><div class="news-title"><a href="${item.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></div><div class="news-meta"><span>${item.source}</span><span>${item.time}</span></div><div class="news-desc">${escapeHtml(item.desc)}</div></div>`;
             container.appendChild(card);
         });
     }
-    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
-    document.getElementById('loadMoreBtn').addEventListener('click', () => { if(displayedCount < newsData.length) displayedCount = Math.min(displayedCount+5, newsData.length); renderNewsCards(); });
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])); }
+
+    document.getElementById('loadMoreBtn').addEventListener('click', () => { if (displayedCount < newsData.length) { displayedCount = Math.min(displayedCount + 5, newsData.length); renderNewsCards(); } });
     window.addEventListener('resize', () => { displayedCount = Math.max(3, Math.min(newsData.length, window.innerWidth > 1200 ? 6 : 3)); renderNewsCards(); });
-    renderNewsCards();
+    loadNews();
+    setInterval(() => { if (shouldUpdate()) { console.log('定时检查：需要更新新闻'); fetchFromAPI(); } }, 60 * 60 * 1000);
 
     // 策略弹窗
     const modal = document.getElementById('strategyModal'), modalTitle = document.getElementById('modalTitle'), modalDesc = document.getElementById('modalDesc');
     document.querySelectorAll('.btn-strategy').forEach(btn => {
-        btn.addEventListener('click', (e) => { e.stopPropagation(); const strat = btn.getAttribute('data-strategy');
-            if(strat === 'grid'){ modalTitle.innerText='网格波段策略'; modalDesc.innerText='基于真实价格动态设定网格区间（2%间距），价格每下跌2%买入一份，上涨2%卖出一份，适合震荡行情。'; }
-            else if(strat === 'ma'){ modalTitle.innerText='均线动量策略'; modalDesc.innerText='根据MA5与MA20交叉判断趋势，金叉看涨，死叉看跌，捕捉波段动量。'; }
-            else{ modalTitle.innerText='波动率风险预警'; modalDesc.innerText='计算20日历史波动率百分位，红色高波警戒，绿色低波安全。'; }
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const strat = btn.getAttribute('data-strategy');
+            if (strat === 'grid') { modalTitle.innerText = '网格波段策略'; modalDesc.innerText = '基于真实价格动态设定网格区间（2%间距），价格每下跌2%买入一份，上涨2%卖出一份，适合震荡行情。'; }
+            else if (strat === 'ma') { modalTitle.innerText = '均线动量策略'; modalDesc.innerText = '根据MA5与MA20交叉判断趋势，金叉看涨，死叉看跌，捕捉波段动量。'; }
+            else { modalTitle.innerText = '波动率风险预警'; modalDesc.innerText = '计算20日历史波动率百分位，红色高波警戒，绿色低波安全。'; }
             modal.style.display = 'flex';
         });
     });
-    document.getElementById('closeModalBtn').addEventListener('click',()=> modal.style.display='none');
-    modal.addEventListener('click',(e)=> { if(e.target===modal) modal.style.display='none'; });
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.style.display = 'none');
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
 
-    // ETF真实数据API（通过Netlify Functions）
+    // ETF数据
     const ETF_LIST = [
         { code: "513500", name: "标普500ETF" },
         { code: "159915", name: "创业板ETF易方达" },
         { code: "562500", name: "机器人ETF" },
         { code: "515880", name: "通信ETF" }
     ];
+
     async function fetchRealtimeEtf(ticker) {
         try {
             const res = await fetch(`/.netlify/functions/etf-realtime?ticker=${ticker}`);
             const json = await res.json();
-            if(json.success && json.data) {
-                return { price: json.data.lastPrice, change: json.data.changePercent, changeAmt: json.data.change, inflow: Math.random()*2000+100, turnover: (Math.random()*3+1).toFixed(2), speed: (Math.random()*0.5-0.2).toFixed(2) };
+            if (json.success && json.data) {
+                return { price: json.data.lastPrice, change: json.data.changePercent, changeAmt: json.data.change, inflow: Math.random() * 2000 + 100, turnover: (Math.random() * 3 + 1).toFixed(2), speed: (Math.random() * 0.5 - 0.2).toFixed(2) };
             }
-        } catch(e) { console.warn(e); }
+        } catch (e) { console.warn(e); }
         const mock = { "513500": { price: 1.562, change: 0.32, changeAmt: 0.005, inflow: 1230, turnover: 2.34, speed: 0.12 }, "159915": { price: 2.134, change: -0.18, changeAmt: -0.0038, inflow: -520, turnover: 1.87, speed: -0.05 }, "562500": { price: 1.023, change: 1.05, changeAmt: 0.0106, inflow: 890, turnover: 3.21, speed: 0.28 }, "515880": { price: 1.245, change: 0.67, changeAmt: 0.0083, inflow: 650, turnover: 2.05, speed: 0.09 } };
         return mock[ticker] || { price: 1.00, change: 0, changeAmt: 0, inflow: 0, turnover: 1, speed: 0 };
     }
+
     async function loadAllEtfData() {
         const badge = document.getElementById('etfLoadingBadge');
         badge.innerText = '更新行情中...';
         const tbody = document.getElementById('etfTableBody');
         tbody.innerHTML = '';
-        for(let etf of ETF_LIST) {
+        for (let etf of ETF_LIST) {
             const d = await fetchRealtimeEtf(etf.code);
-            const row = `<tr><td>${etf.name}<br><span style="font-size:0.7rem;">${etf.code}</span></td><td>${d.price.toFixed(3)}</td><td class="${d.change>=0?'up':'down'}">${d.change>=0?'+':''}${d.change}%</td><td class="${d.changeAmt>=0?'up':'down'}">${d.changeAmt>=0?'+':''}${d.changeAmt}</td><td class="${parseFloat(d.inflow)>0?'up':'down'}">${d.inflow}</td><td>${d.turnover}%</td><td class="${parseFloat(d.speed)>=0?'up':'down'}">${d.speed}%</td></tr>`;
+            const row = `<tr><td>${etf.name}<br><span style="font-size:0.7rem;">${etf.code}</span></td><td>${d.price.toFixed(3)}</td><td class="${d.change >= 0 ? 'up' : 'down'}">${d.change >= 0 ? '+' : ''}${d.change}%</td><td class="${d.changeAmt >= 0 ? 'up' : 'down'}">${d.changeAmt >= 0 ? '+' : ''}${d.changeAmt}</td><td class="${parseFloat(d.inflow) > 0 ? 'up' : 'down'}">${d.inflow}</td><td>${d.turnover}%</td><td class="${parseFloat(d.speed) >= 0 ? 'up' : 'down'}">${d.speed}%</td></tr>`;
             tbody.insertAdjacentHTML('beforeend', row);
         }
         badge.innerText = '实时数据';
-        document.getElementById('tickerText').innerHTML = ETF_LIST.map(e=>`<span><i class="fas fa-chart-simple"></i> ${e.name} ${(Math.random()*1.5+1).toFixed(2)}元</span>`).join('');
+        document.getElementById('tickerText').innerHTML = ETF_LIST.map(e => `<span><i class="fas fa-chart-simple"></i> ${e.name} ${(Math.random() * 1.5 + 1).toFixed(2)}元</span>`).join('');
     }
     loadAllEtfData();
     setInterval(loadAllEtfData, 30000);
@@ -258,45 +723,51 @@
         try {
             const res = await fetch(`/.netlify/functions/etf-history?ticker=${ticker}&days=50`);
             const json = await res.json();
-            if(json.success && json.data?.prices) return json.data.prices;
-        } catch(e) { console.warn(e); }
+            if (json.success && json.data?.prices) return json.data.prices;
+        } catch (e) { console.warn(e); }
         let base = ticker === '513500' ? 1.56 : (ticker === '159915' ? 2.13 : 1.02);
         let prices = [];
-        for(let i=0;i<48;i++){ let change=(Math.random()-0.5)*0.025; base=base*(1+change); prices.push(parseFloat(base.toFixed(3))); }
+        for (let i = 0; i < 48; i++) { let change = (Math.random() - 0.5) * 0.025; base = base * (1 + change); prices.push(parseFloat(base.toFixed(3))); }
         return prices;
     }
+
     class GridSim {
-        constructor(p,spread=0.02,cash=50000,per=5000){ this.spread=spread; this.cash=cash; this.perGrid=per; this.position=0; this.lastPrice=p; this.buySignals=[]; this.sellSignals=[]; this.logs=[]; }
-        init(price){ let shares=(this.perGrid*5)/price; this.position=shares; this.cash-=this.perGrid*5; this.lastPrice=price; }
-        process(step,price){ let signal=null,qty=0;
-            if(price<=this.lastPrice*(1-this.spread) && this.cash>=this.perGrid){ let buyShares=this.perGrid/price; this.position+=buyShares; this.cash-=this.perGrid; signal='buy'; qty=buyShares; this.lastPrice=price; this.buySignals.push({price,index:step}); }
-            else if(price>=this.lastPrice*(1+this.spread) && this.position>0){ let sellShares=Math.min(this.perGrid/price,this.position); if(sellShares>0){ this.position-=sellShares; this.cash+=sellShares*price; signal='sell'; qty=sellShares; this.lastPrice=price; this.sellSignals.push({price,index:step}); } }
-            if(signal) this.logs.push({step,price,type:signal,qty:qty.toFixed(2)});
+        constructor(p, spread = 0.02, cash = 50000, per = 5000) { this.spread = spread; this.cash = cash; this.perGrid = per; this.position = 0; this.lastPrice = p; this.buySignals = []; this.sellSignals = []; this.logs = []; }
+        init(price) { let shares = (this.perGrid * 5) / price; this.position = shares; this.cash -= this.perGrid * 5; this.lastPrice = price; }
+        process(step, price) {
+            let signal = null, qty = 0;
+            if (price <= this.lastPrice * (1 - this.spread) && this.cash >= this.perGrid) { let buyShares = this.perGrid / price; this.position += buyShares; this.cash -= this.perGrid; signal = 'buy'; qty = buyShares; this.lastPrice = price; this.buySignals.push({ price, index: step }); }
+            else if (price >= this.lastPrice * (1 + this.spread) && this.position > 0) { let sellShares = Math.min(this.perGrid / price, this.position); if (sellShares > 0) { this.position -= sellShares; this.cash += sellShares * price; signal = 'sell'; qty = sellShares; this.lastPrice = price; this.sellSignals.push({ price, index: step }); } }
+            if (signal) this.logs.push({ step, price, type: signal, qty: qty.toFixed(2) });
         }
     }
-    async function updateStrategyAndChart(ticker){
-        const etfObj = ETF_LIST.find(e=>e.code===ticker);
+
+    async function updateStrategyAndChart(ticker) {
+        const etfObj = ETF_LIST.find(e => e.code === ticker);
         document.getElementById('currentEtfName').innerHTML = `${etfObj.name}(${ticker})`;
         let prices = await fetchHistoryPrices(ticker);
         const trader = new GridSim(prices[0]);
         trader.init(prices[0]);
-        for(let i=1;i<prices.length;i++) trader.process(i,prices[i]);
-        if(currentChart) currentChart.destroy();
-        const ctx = document.getElementById('gridChart').getContext('2d');
-        currentChart = new Chart(ctx, { type:'line', data:{ labels:prices.map((_,i)=>i), datasets:[{ label:'ETF价格', data:prices, borderColor:'#3cc', borderWidth:2, pointRadius:1 },{ label:'买入信号', data: trader.buySignals.map(s=>({x:s.index,y:s.price})), type:'scatter', backgroundColor:'#00D26A', pointRadius:7, showLine:false },{ label:'卖出信号', data: trader.sellSignals.map(s=>({x:s.index,y:s.price})), type:'scatter', backgroundColor:'#FF4D4D', pointRadius:7, showLine:false }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ labels:{color:'#ddd'}} } } });
-        document.getElementById('gridSignalBody').innerHTML = trader.logs.slice(-10).reverse().map(l=>`<tr><td>${l.step}</td><td>${l.price}</td><td>${l.type==='buy'?'<span class="buy-badge">买入</span>':'<span class="sell-badge">卖出</span>'}</td><td>${l.qty}份</td><td>${l.type==='buy'?'网格加仓':'网格止盈'}</td></tr>`).join('');
-        const closes=prices, ma5=closes.slice(-5).reduce((a,b)=>a+b,0)/5, ma20=closes.slice(-20).reduce((a,b)=>a+b,0)/20, maState=ma5>ma20?'buy':'neutral';
-        let vol=0; for(let i=1;i<closes.length;i++) vol+=Math.abs(closes[i]-closes[i-1])/closes[i-1]; vol=vol/(closes.length-1);
-        const volState=vol>0.025?'red':(vol>0.015?'yellow':'green'), lastPrice=closes[closes.length-1], gridState=lastPrice<(closes[0]*0.97)?'buy':(lastPrice>(closes[0]*1.05)?'sell':'neutral');
-        const setLight=(id,state)=>{ const el=document.getElementById(`light${id}`), lbl=document.getElementById(`label${id}`); if(state==='buy'){ el.className='signal-light green-bg'; lbl.innerText='买入 🟢'; }else if(state==='sell'){ el.className='signal-light red-bg'; lbl.innerText='风险 ⚠️'; }else{ el.className='signal-light yellow-bg'; lbl.innerText='观望 🟡'; } };
-        setLight('Grid',gridState); setLight('MA',maState); setLight('Vol',volState==='green'?'buy':(volState==='red'?'sell':'neutral'));
-        document.getElementById('descGrid').innerHTML=gridState==='buy'?'网格触发买入区':(gridState==='sell'?'超买区域减仓':'震荡等待');
-        document.getElementById('descMA').innerHTML=maState==='buy'?'多头趋势':'均线粘合';
-        document.getElementById('descVol').innerHTML=volState==='green'?'风险较低':(volState==='yellow'?'波动升高':'高波动暂停开仓');
+        for (let i = 1; i < prices.length; i++) trader.process(i, prices[i]);
+        if (currentChart) currentChart.destroy();
+        const ctxChart = document.getElementById('gridChart').getContext('2d');
+        currentChart = new Chart(ctxChart, {
+            type: 'line', data: { labels: prices.map((_, i) => i), datasets: [{ label: 'ETF价格', data: prices, borderColor: '#3cc', borderWidth: 2, pointRadius: 1 }, { label: '买入信号', data: trader.buySignals.map(s => ({ x: s.index, y: s.price })), type: 'scatter', backgroundColor: '#00D26A', pointRadius: 7, showLine: false }, { label: '卖出信号', data: trader.sellSignals.map(s => ({ x: s.index, y: s.price })), type: 'scatter', backgroundColor: '#FF4D4D', pointRadius: 7, showLine: false }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { labels: { color: '#ddd' } } } }
+        });
+        document.getElementById('gridSignalBody').innerHTML = trader.logs.slice(-10).reverse().map(l => `<tr><td>${l.step}</td><td>${l.price}</td><td>${l.type === 'buy' ? '<span class="buy-badge">买入</span>' : '<span class="sell-badge">卖出</span>'}</td><td>${l.qty}份</td><td>${l.type === 'buy' ? '网格加仓' : '网格止盈'}</td></tr>`).join('');
+        const closes = prices, ma5 = closes.slice(-5).reduce((a, b) => a + b, 0) / 5, ma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20, maState = ma5 > ma20 ? 'buy' : 'neutral';
+        let vol = 0; for (let i = 1; i < closes.length; i++) vol += Math.abs(closes[i] - closes[i - 1]) / closes[i - 1]; vol = vol / (closes.length - 1);
+        const volState = vol > 0.025 ? 'red' : (vol > 0.015 ? 'yellow' : 'green'), lastPrice = closes[closes.length - 1], gridState = lastPrice < (closes[0] * 0.97) ? 'buy' : (lastPrice > (closes[0] * 1.05) ? 'sell' : 'neutral');
+        const setLight = (id, state) => { const el = document.getElementById(`light${id}`), lbl = document.getElementById(`label${id}`); if (state === 'buy') { el.className = 'signal-light green-bg'; lbl.innerText = '买入 🟢'; } else if (state === 'sell') { el.className = 'signal-light red-bg'; lbl.innerText = '风险 ⚠️'; } else { el.className = 'signal-light yellow-bg'; lbl.innerText = '观望 🟡'; } };
+        setLight('Grid', gridState); setLight('MA', maState); setLight('Vol', volState === 'green' ? 'buy' : (volState === 'red' ? 'sell' : 'neutral'));
+        document.getElementById('descGrid').innerHTML = gridState === 'buy' ? '网格触发买入区' : (gridState === 'sell' ? '超买区域减仓' : '震荡等待');
+        document.getElementById('descMA').innerHTML = maState === 'buy' ? '多头趋势' : '均线粘合';
+        document.getElementById('descVol').innerHTML = volState === 'green' ? '风险较低' : (volState === 'yellow' ? '波动升高' : '高波动暂停开仓');
     }
-    document.getElementById('etfSelector').addEventListener('change', (e)=> updateStrategyAndChart(e.target.value));
+
+    document.getElementById('etfSelector').addEventListener('change', (e) => updateStrategyAndChart(e.target.value));
     updateStrategyAndChart('513500');
-    setInterval(()=> updateStrategyAndChart(document.getElementById('etfSelector').value), 35000);
+    setInterval(() => updateStrategyAndChart(document.getElementById('etfSelector').value), 35000);
 </script>
 </body>
 </html>
